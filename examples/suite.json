@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "debounced-editor-choreography",
+      "command": "node",
+      "args": ["watcher-demo.mjs", "--mode", "debounced", "{watch_dir}"],
+      "seed_files": {
+        "src/app.ts": "export const v = 0;\n"
+      },
+      "ready": { "type": "stdout_contains", "text": "READY" },
+      "actions": [
+        { "type": "swap_noise", "path": "src/app.ts", "hold_ms": 30 },
+        { "type": "atomic_swap", "path": "src/app.ts", "content": "export const v = 1;\n" },
+        { "type": "sleep_ms", "ms": 150 },
+        { "type": "burst_writes", "path": "src/app.ts", "count": 10, "interval_ms": 5, "prefix": "v" }
+      ],
+      "settle_ms": 300,
+      "expect": {
+        "must_match": ["modify:src/app.ts"],
+        "must_not_match": [".swp", ".tmp-", "remove:src/app.ts"],
+        "min_lines": 2,
+        "max_lines": 3,
+        "clean_exit": true
+      }
+    }
+  ]
+}
