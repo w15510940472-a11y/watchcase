@@ -1,0 +1,100 @@
+// Generated file, DON'T EDIT IT
+package "w15510940472-a11y/watchcase"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn check_ordered_substrings(Array[String], Array[String]) -> Array[String]
+
+pub fn coalesce_ratio(Int32, Int32) -> Double
+
+pub fn evaluate_case(CaseSpec, CaseObservation) -> CaseVerdict
+
+pub fn format_suite_json(Array[CaseVerdict]) -> String
+
+pub fn format_suite_junit_xml(Array[CaseVerdict]) -> String
+
+pub fn format_suite_text(Array[CaseVerdict]) -> String
+
+pub fn glob_match(String, String) -> Bool
+
+pub fn is_editor_temp_path(String) -> Bool
+
+pub fn non_empty_lines(String) -> Array[String]
+
+pub fn normalize_rel_path(String) -> String
+
+pub fn parse_suite(String) -> Suite raise ManifestError
+
+pub fn validate_sandbox_path(String, String) -> String raise ManifestError
+
+// Errors
+#derive(@debug.Debug)
+pub suberror ManifestError {
+  Invalid(path~ : String, detail~ : String)
+}
+pub fn ManifestError::message(Self) -> String
+
+// Types and methods
+pub(all) struct CaseObservation {
+  ready_ok : Bool
+  ready_error : String?
+  post_ready_stdout : String
+  stderr : String
+  exit_code : Int32?
+  timed_out_stop : Bool
+}
+
+pub(all) struct CaseSpec {
+  name : String
+  command : String
+  args : Array[String]
+  env : Map[String, String]
+  seed_files : Map[String, String]
+  ready : ReadySpec
+  ready_timeout_ms : Int32
+  actions : Array[FsAction]
+  settle_ms : Int32
+  expect : ExpectSpec
+}
+
+pub(all) struct CaseVerdict {
+  name : String
+  passed : Bool
+  observed_lines : Int32
+  failures : Array[String]
+}
+
+pub(all) struct ExpectSpec {
+  must_match : Array[String]
+  must_not_match : Array[String]
+  min_lines : Int32?
+  max_lines : Int32?
+  clean_exit : Bool
+}
+
+pub(all) enum FsAction {
+  SleepMs(Int32)
+  WriteInPlace(path~ : String, content~ : String)
+  AtomicSwap(path~ : String, content~ : String, temp_prefix~ : String)
+  SlowWrite(path~ : String, part1~ : String, part2~ : String, gap_ms~ : Int32)
+  BurstWrite(path~ : String, count~ : Int32, interval_ms~ : Int32, prefix~ : String)
+  RemoveFile(path~ : String)
+  RenameFile(from~ : String, to~ : String)
+  SwapNoise(path~ : String, swap_name~ : String, hold_ms~ : Int32)
+}
+
+pub(all) enum ReadySpec {
+  DelayMs(Int32)
+  StdoutContains(String)
+}
+
+pub(all) struct Suite {
+  cases : Array[CaseSpec]
+}
+
+// Type aliases
+
+// Traits
