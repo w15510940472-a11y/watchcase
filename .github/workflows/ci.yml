@@ -24,9 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - uses: hustcer/setup-moonbit@v1
-        with:
-          version: latest
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
       - run: moon version --all
       - run: moon fmt --check
       - run: moon check --target all --deny-warn

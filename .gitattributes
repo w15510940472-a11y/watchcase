@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.mbt text eol=lf
+*.mbti text eol=lf
+*.pkg text eol=lf
+*.mod text eol=lf
